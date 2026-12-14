@@ -1,0 +1,6 @@
+{
+  "main": "server.js",
+  "output": "dist/tobacco-exam-tmp.exe",
+  "disableExperimentalSEAWarning": true,
+  "useCodeCache": false
+}

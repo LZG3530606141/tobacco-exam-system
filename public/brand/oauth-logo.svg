@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">烟草招聘考试系统</title>
+  <desc id="desc">深绿色方形底上的展开书本与金色勾选标记</desc>
+  <defs>
+    <linearGradient id="tile" x2="100%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#237658"/>
+      <stop offset="1" stop-color="#10372f"/>
+    </linearGradient>
+    <linearGradient id="left" x2="100%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fffdf1"/>
+      <stop offset="1" stop-color="#e9f4df"/>
+    </linearGradient>
+    <linearGradient id="right" x2="100%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fcfcf0"/>
+      <stop offset="1" stop-color="#d1ead9"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="100%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffe9a4"/>
+      <stop offset="1" stop-color="#e8ae48"/>
+    </linearGradient>
+    <clipPath id="edge"><rect width="512" height="512" rx="104"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="512" height="512" fill="url(#tile)"/>
+    <circle cx="430" cy="38" r="190" fill="#b2ecd5" opacity=".055"/>
+    <circle cx="430" cy="38" r="149" fill="none" stroke="#d8fae7" stroke-width="3" opacity=".12"/>
+    <circle cx="62" cy="508" r="167" fill="#0a2c24" opacity=".22"/>
+    <rect x="15" y="15" width="482" height="482" rx="90" fill="none" stroke="#e2ffed" stroke-width="2" opacity=".2"/>
+  </g>
+  <path d="M256 210c-42-38-101-46-150-28v160c53-16 103-4 150 31 47-35 97-47 150-31V182c-49-18-108-10-150 28Z" fill="#092d26" opacity=".34" transform="translate(0 13)"/>
+  <path d="M256 198c-41-36-92-49-141-38-7 2-12 7-12 14v153c0 9 7 14 16 12 49-10 94 2 137 35V198Z" fill="url(#left)"/>
+  <path d="M256 198c41-36 92-49 141-38 7 2 12 7 12 14v153c0 9-7 14-16 12-49-10-94 2-137 35V198Z" fill="url(#right)"/>
+  <path d="M256 205v156" fill="none" stroke="#2c6953" stroke-width="6" stroke-linecap="round" opacity=".42"/>
+  <g fill="none" stroke="#357358" stroke-width="9" stroke-linecap="round" opacity=".72">
+    <path d="M139 213c27-5 56 0 84 17m-84 22c27-5 56 0 84 17m-84 22c24-4 47 0 69 10"/>
+    <path d="M289 230c28-17 57-22 84-17m-84 56c28-17 57-22 84-17"/>
+  </g>
+  <circle cx="382" cy="353" r="63" fill="#0a2b23" opacity=".28" transform="translate(0 7)"/>
+  <circle cx="382" cy="353" r="60" fill="url(#gold)" stroke="#164737" stroke-width="9"/>
+  <path d="m358 353 16 17 33-35" fill="none" stroke="#163f32" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

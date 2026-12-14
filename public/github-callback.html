@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub 授权回调 · 烟草招聘考试系统</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/login.css">
+  <script type="module" src="/js/github-callback.js"></script>
+</head>
+<body class="sign-in-page callback-shell">
+  <main class="callback-card" id="card">
+    <header><small>烟草招聘考试系统 · 账号安全</small><div class="callback-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="symbol" d="M12 8v5m0 4h.01"/></svg>
+    </div></header>
+    <div role="status"><h1 id="title">正在确认登录状态</h1><p id="detail">正在与本站核对当前浏览器的账号信息，请稍候。</p></div>
+    <div class="callback-meta" id="meta" hidden><span id="account"></span><span id="binding" hidden></span></div>
+    <div class="callback-progress" id="countdown" hidden><small>约 2 秒后自动进入，也可立即选择目的地。</small><span aria-hidden="true"></span></div>
+    <nav aria-label="授权后的操作">
+      <div class="callback-actions"><a class="btn btn-primary" id="enter" href="/#home" hidden>立即进入系统</a><button class="btn btn-primary" id="retry" type="button" hidden>重新使用 GitHub 登录</button></div>
+      <div class="callback-actions"><a class="btn btn-outline" id="profile" href="/#profile" hidden>前往「我的」个人中心</a><a class="btn btn-outline" id="login" href="/login.html" hidden>返回账号登录页</a></div>
+    </nav>
+    <noscript>请启用 JavaScript 以验证登录状态，或<a href="/">返回系统</a>。</noscript>
+  </main>
+</body>
+</html>

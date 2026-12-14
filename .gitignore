@@ -1,0 +1,33 @@
+# 敏感密钥与个人学习数据（严禁提交到仓库）
+user_data/ai_config.json
+user_data/progress.json
+user_data/*.tmp.*
+!user_data/ai_config.example.json
+
+# 构建与打包产物
+dist/
+*.blob
+*.exe
+*.zip
+
+# Python 与系统临时文件
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 禁止提交服务器运行数据、账号、凭据及本地备份
+/user_data/
+/.backup*/
+node_modules/
+.env
+.env.*
+*.log
+*.key
+*.pem
+*.sqlite*
+*.db
+*.bak
+# 静态题库独立管理，不随源码默认发布
+/data/

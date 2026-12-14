@@ -1,0 +1,14 @@
+{
+  "name": "tobacco-exam-system",
+  "private": true,
+  "scripts": {
+    "test": "node --test scripts/test_auth.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "nodemailer": "10.6.5",
+    "undici": "6.29.2"
+  }
+}

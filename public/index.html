@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>烟草招聘历年真题在线考试系统</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- 顶部主导航栏 -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand" id="brandLink" title="返回首页概览">
+        <span class="brand-badge">烟草备考</span>
+        <span class="brand-title">真题在线考试系统</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#home" class="nav-item" data-route="home">首页</a>
+        <a href="#papers" class="nav-item" data-route="papers">历年真题</a>
+        <a href="#practice" class="nav-item" data-route="practice">专项组卷</a>
+        <a href="#notebook" class="nav-item" data-route="notebook">错题与收藏</a>
+        <a href="#checkin" class="nav-item" data-route="checkin">冲刺计划</a>
+        <a href="#search" class="nav-item" data-route="search">搜题</a>
+        <a href="#profile" class="nav-item" data-route="profile">我的</a>
+        <a href="#admin" class="nav-item hidden" id="adminNavLink" data-route="admin">AI 管理</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="sync-pill is-synced" id="syncStatus" title="学习进度保存状态（异常时点击可重试同步）">已同步</button>
+        <button type="button" class="btn btn-primary btn-sm" id="aiToggleBtn">✨ AI 助教</button>
+        <button type="button" class="btn btn-outline btn-sm topbar-menu-btn" id="quickPrefsBtn" aria-expanded="false" aria-controls="quickPrefsPanel"><span id="quickPrefsLabel">显示与设置</span> ▾</button>
+        <div class="topbar-popover hidden" id="quickPrefsPanel" role="region" aria-label="显示偏好与账号设置">
+          <strong>阅读偏好</strong>
+        <div class="font-switcher" title="调节正文阅读字号">
+          <button type="button" class="btn-icon" data-font-size="sm">小</button>
+          <button type="button" class="btn-icon active" data-font-size="md">中</button>
+          <button type="button" class="btn-icon" data-font-size="lg">大</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="themeToggleBtn" title="切换日间/夜间护眼模式">
+          夜间模式
+        </button>
+          <strong>学习数据</strong>
+        <button type="button" class="btn btn-ghost btn-sm" id="backupBtn" title="导出或恢复学习记录">
+          备份/恢复
+        </button>
+        <div class="account-tools hidden" id="accountTools">
+          <span class="account-name" id="accountName"></span>
+          <button type="button" class="btn btn-ghost btn-sm hidden" id="githubSettingsBtn">GitHub 绑定</button>
+          <button type="button" class="btn btn-ghost btn-sm hidden" id="emailSettingsBtn">邮箱验证</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">退出登录</button>
+        </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主视图容器 -->
+  <main class="main-container" id="appMain">
+    <div class="loading-screen">
+      <div class="spinner"></div>
+      <p>正在初始化烟草招聘真题题库，请稍候...</p>
+    </div>
+  </main>
+
+  <dialog class="email-dialog" id="githubSettingsDialog" aria-labelledby="githubSettingsTitle">
+    <div class="modal-header">
+      <h3 id="githubSettingsTitle">GitHub 绑定</h3>
+      <button type="button" class="btn-close" id="githubSettingsClose" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted-text" id="githubLinkStatus" role="status"></p>
+      <form id="githubLinkForm" class="email-form hidden" method="post" action="/api/auth/github/link">
+        <label for="githubPassword">当前账号密码</label>
+        <input class="input" type="password" id="githubPassword" name="password" maxlength="128" autocomplete="current-password" required>
+        <button class="btn btn-primary" id="githubLinkSubmit" type="submit">前往 GitHub 授权</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="email-dialog" id="emailSettingsDialog" aria-labelledby="emailSettingsTitle">
+    <div class="modal-header">
+      <h3 id="emailSettingsTitle">邮箱验证</h3>
+      <button type="button" class="btn-close" id="emailSettingsClose" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted-text" id="emailBindingStatus" role="status"></p>
+      <form id="emailBindingForm" class="email-form hidden" method="post" action="/api/auth/email/bind/verify">
+        <label for="bindEmail">邮箱</label>
+        <input class="input" type="email" id="bindEmail" name="email" maxlength="254" autocomplete="email" required>
+        <label for="bindPassword">当前账号密码</label>
+        <input class="input" type="password" id="bindPassword" name="password" maxlength="128" autocomplete="current-password">
+        <button class="btn btn-ghost" type="button" data-email-send>发送验证码</button>
+        <div class="email-code-row hidden" data-email-code>
+          <label for="bindEmailCode">邮箱验证码</label>
+          <input class="input" id="bindEmailCode" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+        </div>
+        <p class="email-message" role="status"></p>
+        <button class="btn btn-primary hidden" type="submit" data-email-verify>验证并绑定</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 图片放大灯箱 Modal -->
+  <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <button type="button" class="lightbox-close" id="lightboxCloseBtn" title="关闭 (Esc)">×</button>
+      <img id="lightboxImg" src="" alt="题目高清大图" />
+      <p class="lightbox-tip">提示：按 Esc 或点击空白处关闭大图</p>
+    </div>
+  </div>
+
+  <!-- 数据备份与恢复 Modal -->
+  <div class="modal-backdrop hidden" id="backupModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>学习记录备份与恢复</h3>
+        <button type="button" class="btn-close" id="backupCloseBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text">
+          您的做题进度、错题本、收藏夹、个人笔记与模考成绩默认自动保存在本地服务器
+          <code>user_data/progress.json</code> 及浏览器缓存中。您也可以手动导出备份或从历史文件恢复。
+        </p>
+        <div class="backup-actions">
+          <button type="button" class="btn btn-primary" id="exportBackupBtn">导出学习记录 (.json)</button>
+          <label class="btn btn-outline file-label">
+            导入恢复 (.json)
+            <input type="file" id="importBackupInput" accept="application/json,.json" hidden />
+          </label>
+        </div>
+        <hr class="divider" />
+        <div class="danger-zone">
+          <div>
+            <strong>清空所有练习与考试记录</strong>
+            <p class="muted-text">此操作不可撤销，建议先导出备份。</p>
+          </div>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="resetDataBtn">清空记录</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模拟考/训练退出确认 Modal -->
+  <div class="modal-backdrop hidden" id="submitExamModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-card">
+      <div class="modal-header"><h2 id="submitModalTitle">确认交卷</h2><button type="button" class="btn-close" id="submitModalCloseBtn" aria-label="关闭">×</button></div>
+      <div class="modal-body">
+        <div class="submit-stats-grid" id="submitModalStats"></div>
+        <p class="state-banner" id="submitModalAlert"></p>
+        <div class="submit-jump-row" id="submitModalJumpRow"><button type="button" class="btn btn-ghost" id="submitJumpUnansweredBtn">去答首道未答题</button><button type="button" class="btn btn-ghost" id="submitJumpFlaggedBtn">检查疑难题</button></div>
+        <div class="modal-footer-actions"><button type="button" class="btn btn-outline" id="submitCancelBtn">返回继续检查</button><button type="button" class="btn btn-primary" id="submitConfirmBtn">确认交卷</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="exitExamModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>暂存并退出当前训练</h3>
+        <button type="button" class="btn-close" id="exitModalCloseBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text" id="exitModalSummary">
+          您正在进行模拟训练，退出前可选择保存当前作答进度、题号定位与剩余时间，方便下次继续作答。
+        </p>
+        <div class="modal-stack-actions">
+          <button type="button" class="btn btn-primary" id="exitSaveAndLeaveBtn">保存训练记录并退出</button>
+          <button type="button" class="btn btn-accent" id="exitSubmitNowBtn">直接交卷并生成评估报告</button>
+          <button type="button" class="btn btn-danger-outline" id="exitDiscardBtn">不保存直接退出</button>
+          <button type="button" class="btn btn-ghost" id="exitContinueBtn">继续作答</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI 助教可拖动悬浮小球 -->
+  <button type="button" class="ai-fab" id="aiFabBtn" title="拖动可调整位置 · 点击打开 AI 助教">
+    <span class="ai-fab-icon">✨</span>
+    <span class="ai-fab-label">AI</span>
+    <span class="ai-fab-dot hidden" id="aiFabUnreadDot"></span>
+  </button>
+
+  <!-- AI 备考助教右侧滑出抽屉 -->
+  <aside class="ai-drawer hidden" id="aiDrawer" aria-label="AI 备考助教">
+    <div class="ai-drawer-header">
+      <div class="ai-header-title">
+        <strong>✨ AI 备考助教</strong>
+        <span class="tag tag-primary" id="aiModelBadge">step-5-preview</span>
+      </div>
+      <div class="tags-row">
+        <button type="button" class="btn btn-ghost btn-sm" id="aiPinBtn" title="固定后点击题目区域不自动收起">📌 固定</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="aiSettingsToggleBtn" title="配置 API 地址、模型与 Key">设置</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="aiClearChatBtn" title="清空当前对话">清空</button>
+        <button type="button" class="btn-close" id="aiCloseBtn" title="收起为悬浮球">×</button>
+      </div>
+    </div>
+
+    <!-- 内联 API 配置面板（默认折叠） -->
+    <div class="ai-settings-panel hidden" id="aiSettingsPanel">
+      <div class="form-group">
+        <label>API 接口地址 (Base URL)</label>
+        <input type="text" class="input" id="aiBaseUrlInput" placeholder="https://api.a6api.vip" />
+      </div>
+      <div class="form-group">
+        <label>模型名称 (Model)</label>
+        <input type="text" class="input" id="aiModelInput" placeholder="step-5-preview" />
+      </div>
+      <div class="form-group">
+        <label>API Key（<span id="aiMaskedKeyLabel">未设置</span>，留空表示不修改）</label>
+        <input type="password" class="input" id="aiApiKeyInput" placeholder="输入新 sk-... 可覆盖保存" />
+      </div>
+      <div class="tags-row">
+        <button type="button" class="btn btn-primary btn-sm" id="aiSaveConfigBtn">保存配置</button>
+        <button type="button" class="btn btn-outline btn-sm" id="aiTestConfigBtn">测试连通性</button>
+      </div>
+    </div>
+
+    <!-- 当前绑定题目上下文条 -->
+    <div class="ai-context-bar hidden" id="aiContextBar">
+      <div class="ai-context-text" id="aiContextSummary"></div>
+      <div class="tags-row">
+        <label class="ai-spoil-toggle" title="关闭时 AI 只讲思路而不剧透答案字母">
+          <input type="checkbox" id="aiSpoilToggle" />
+          <span>允许给出答案</span>
+        </label>
+        <button type="button" class="btn btn-ghost btn-sm" id="aiUnbindContextBtn">取消关联</button>
+      </div>
+    </div>
+
+    <!-- 对话消息区 -->
+    <div class="ai-messages" id="aiMessages"></div>
+
+    <!-- 快捷提问胶囊 -->
+    <div class="ai-quick-prompts" id="aiQuickPrompts"></div>
+
+    <!-- 底部输入区 -->
+    <div class="ai-input-area">
+      <textarea class="ai-textarea" id="aiPromptInput" rows="2" placeholder="输入不会的题、考点、法规或解题疑问（Enter 发送，Shift+Enter 换行）..."></textarea>
+      <div class="ai-input-footer">
+        <label class="ai-spoil-toggle hidden" id="aiModeLabel" title="默认快速回答，难题可切换为原模型深度思考">
+          <select class="ai-mode" id="aiMode" aria-label="回答模式">
+            <option value="quick">⚡ 快速回答</option>
+            <option value="deep">深度思考</option>
+          </select>
+        </label>
+        <span class="muted-text" id="aiStatusHint" role="status">就绪 · 实时流式解答</span>
+        <div class="tags-row">
+          <button type="button" class="btn btn-danger-outline btn-sm hidden" id="aiStopBtn">停止生成</button>
+          <button type="button" class="btn btn-primary btn-sm" id="aiSendBtn">发送提问</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 全局轻提示 Toast 容器 -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
